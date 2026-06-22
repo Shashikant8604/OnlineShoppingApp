@@ -1,0 +1,74 @@
+﻿@model IEnumerable<OnlineShoppingApp.Models.Product>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+<script>
+
+    $(document).ready(function () {
+        $('#productTable').DataTable({
+            pageLength: 2,
+            lengthMenu: [5, 10, 25, 50],
+            responsive: true
+        });
+    });
+</script>
+
+<div class="container mt-4">
+
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Product List</h4>
+        </div>
+
+        <div class="card-body">
+            <table id="productTable" class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th> @Html.DisplayNameFor(model => model.Name) </th>
+                        <th> @Html.DisplayNameFor(model => model.Price)</th>
+                        <th> @Html.DisplayNameFor(model => model.Description)</th>
+                        <th> @Html.DisplayNameFor(model => model.ImageUrl)</th>
+                        <th> Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td> @Html.DisplayFor(modelItem => item.Name)</td>
+                            <td> @Html.DisplayFor(modelItem => item.Price)</td>
+                            <td> @Html.DisplayFor(modelItem => item.Description)</td>
+                            <td> @* @Html.DisplayFor(modelItem => item.ImageUrl) *@
+                                <img id="show_image" src="~/product_img/@item.ImageUrl" height="50" width="50" />
+                            </td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a> |
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Details</a> |
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>

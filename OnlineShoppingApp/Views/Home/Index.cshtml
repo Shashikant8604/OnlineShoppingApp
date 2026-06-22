@@ -1,0 +1,62 @@
+﻿@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "View Products";
+}
+
+<div class="text-center">
+    <h1 class="display-5">Product List</h1>
+</div>
+
+<link href="~/css/product_css.css" rel="stylesheet" />
+
+<br />
+<br />
+
+
+@foreach (var item in Model)
+{
+    <div class="container mt-5">
+
+        <div class="row">
+
+            <!-- Product Image Section -->
+            <div class="col-md-6">
+
+                <div class="product-image-container">
+
+                    <img id="mainImage" src="~/product_img/@item.ImageUrl" class="img-fluid main-product-image" />
+
+                    <div class="thumbnail-images mt-3">
+
+                        <img src="~/product_img/@item.ImageUrl" class="thumb" onclick="changeImage(this)" />
+
+                        <img src="~/product_img/@item.ImageUrl" class="thumb" onclick="changeImage(this)" />
+
+                        <img src="~/product_img/@item.ImageUrl" class="thumb" onclick="changeImage(this)" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div class="col-md-6">
+
+                <h2>@item.Name</h2> <span class="badge bg-success">In Stock</span>
+
+                <h4 class="text-success">₹@item.Price</h4>
+
+                <p>@item.Description</p>
+
+               @*  <button class="btn btn-primary btn-lg">
+                    Add To Cart
+                </button> *@
+
+                <a href="/Cart/Add/@item.Id">Add to Cart</a>
+
+            </div>
+
+        </div>
+
+
+
+    </div>
+}
